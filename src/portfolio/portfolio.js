@@ -1,5 +1,5 @@
 const header = {
-  homepage: "https://mubbycodes.dev",
+  homepage: "https://mubbycodes.vercel.app",
   title: "MUBARAK",
 };
 
