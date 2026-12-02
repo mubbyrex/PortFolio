@@ -92,17 +92,18 @@
   text-decoration: underline;
 }
 
+/* Flex rather than a fixed 3-column grid: with two certificates the third
+   column used to sit empty and push both cards off centre. */
 .certification__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2em;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: stretch;
+  gap: 2em;
 }
 
-@media (max-width: 900px) {
-  .certification__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.certification__grid > * {
+  flex: 0 1 320px;
 }
 
 @media (max-width: 600px) {
@@ -120,11 +121,14 @@
   }
 
   .certification__grid {
-    grid-template-columns: 1fr;
     flex-direction: column;
     align-items: center;
-    text-align: center; /* Center the certification__grid section */
-    width: fit-content;
+    text-align: center;
+  }
+
+  .certification__grid > * {
+    flex-basis: auto;
+    width: 100%;
   }
 
   .certificate {

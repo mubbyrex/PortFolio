@@ -16,11 +16,9 @@ const About = () => {
             </h1>
           )}
           {location && <p className="about__location">{location}</p>}
-          {role && <h2 className="about__role">{role[0]}</h2>}
-          <p>{description[0] && description[0]}</p>
-
-          {role && <h2 className="about__role">{role[1]}</h2>}
-          <p>{description[1] && description[1]}</p>
+          {role && <h2 className="about__role">{role.join(" · ")}</h2>}
+          {description &&
+            description.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
         </div>
         <img src={image} alt="Profile" className="about__image" />
       </div>

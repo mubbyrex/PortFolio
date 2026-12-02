@@ -60,20 +60,47 @@
 }
 
 .work-experience__item h4 {
-  margin: 0.5em 0 0;
-  font-size: 1.2rem;
-  color: var(--clr-secondary);
+  margin: 0.25em 0 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--clr-fg-alt);
 }
 
-.work-experience__item ul {
+/* title and company on the left, dates pushed to the right */
+.work-experience__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+
+.work-experience__item .work-experience__duration {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: var(--clr-fg-alt);
+  white-space: nowrap;
+  padding-top: 0.4em;
+}
+
+.work-experience__item .work-experience__summary {
+  margin: 0.9em 0 0;
+  color: var(--clr-fg);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.work-experience__item ul:not(.stack-row) {
   list-style-type: disc;
   padding-left: 1.5em;
-  margin: 0.5em 0 0;
+  margin: 0.9em 0 0;
 }
 
-.work-experience__item li {
-  margin: 0.5em 0;
+.work-experience__item ul:not(.stack-row) li {
+  margin: 0.4em 0;
   color: var(--clr-fg);
+  line-height: 1.6;
 }
 
 @media (max-width: 600px) {

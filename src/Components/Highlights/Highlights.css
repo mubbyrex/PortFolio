@@ -1,10 +1,15 @@
+/* Flex rather than grid so a row that is not full centres its cards
+   instead of leaving a hole on the right. */
 .highlights__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5rem;
 }
 
 .highlight {
+  flex: 1 1 340px;
+  max-width: 520px;
   padding: 1.8rem;
   border-radius: 22px;
   background-color: var(--clr-bg-alt);
@@ -24,7 +29,7 @@
 }
 
 @media (max-width: 900px) {
-  .highlights__grid {
-    grid-template-columns: 1fr;
+  .highlight {
+    flex-basis: 100%;
   }
 }

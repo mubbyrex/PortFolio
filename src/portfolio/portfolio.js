@@ -1,5 +1,5 @@
 const header = {
-  homepage: "https://mubbycodes.vercel.app",
+  homepage: "https://mubbycodes.dev",
   title: "MUBARAK",
 };
 
@@ -7,103 +7,98 @@ const about = {
   name: "Mubarak Ibrahim",
   role: ["DevOps Engineer", "Platform Engineer"],
   description: [
-    "I build secure, scalable cloud infrastructure and platform automation for regulated and high-traffic environments across fintech, healthtech, and ecommerce.",
-    "My work spans AWS, Kubernetes, Terraform, CI/CD, observability, infrastructure automation, and multi-cloud operations. I focus on reducing operational toil, improving deployment reliability, and helping engineering teams ship safely.",
+    "I build and operate cloud infrastructure for regulated environments, where a bad release costs more than it does elsewhere.",
+    "My work spans AWS, Kubernetes, Terraform, Argo CD, CI/CD and observability, with multi-cloud experience across OCI and GCP. I focus on reducing manual operations, making deployments safe to repeat, and meeting PCI DSS and ISO 27001 without slowing teams down.",
   ],
   resume:
-    "https://drive.google.com/file/d/1moqGeAWtrzOZzq7v0AVgC5IpWhiC-kr4/view?usp=sharing",
+    "https://drive.google.com/file/d/1Z3YYaffkXBpl7UcCZXeT3-5naMjUa18U/view?usp=sharing",
   social: {
     linkedin: "https://www.linkedin.com/in/mubarakibrahimofficial5/",
-    github: "https://github.com/Mubbyrex",
+    github: "https://github.com/mubbyrex",
   },
   image: "/images/dp.jpeg",
 };
 
+// Set to [] to hide the Highlights section entirely (the component already
+// returns null on an empty array). See the note in the handover.
+// Employment only. The GitOps platform lives in `projects`, where it is
+// clearly a project of my own rather than client work.
 const achievements = [
   {
-    title: "Cut deployment times by 50%",
+    title: "Multi-cloud infrastructure for banking workloads",
     description:
-      "Migrated legacy Jenkins pipelines to GitHub Actions with reusable workflow templates, halving release cycle times and eliminating manual deployment steps across production environments.",
+      "Designed and maintained production infrastructure spanning AWS, OCI and GCP for treasury and banking applications, with RBAC controls, disaster recovery and IaC-driven compliance built in.",
   },
   {
-    title: "Reduced MTTR by 30%",
+    title: "Jenkins to GitHub Actions migration",
     description:
-      "Rolled out end-to-end observability using OpenTelemetry, Prometheus, and Grafana — giving teams the visibility to catch and resolve incidents faster across Kubernetes and cloud-native services.",
+      "Migrated legacy Jenkins pipelines to GitHub Actions with reusable workflow templates, removing manual deployment steps across production environments.",
   },
   {
-    title: "Dropped operational overhead by 40%",
+    title: "End-to-end observability on Kubernetes",
     description:
-      "Automated infrastructure provisioning and compliance checks with Terraform and Ansible, eliminating manual toil across cloud and hybrid environments in a regulated financial services context.",
-  },
-  {
-    title: "Delivered multi-cloud platform for financial systems",
-    description:
-      "Designed and maintained production infrastructure spanning AWS, OCI, and GCP for finance and treasury applications, with RBAC controls, disaster recovery, and IaC-driven compliance built in.",
+      "Rolled out observability with OpenTelemetry, Prometheus and Grafana, giving teams the visibility to catch and resolve incidents across Kubernetes and cloud-native services.",
   },
 ];
 
 const projects = [
   {
-    name: "Enterprise microservices modernization",
+    name: "GitOps delivery platform",
     description:
-      "Led the migration of a monolithic system into Kubernetes-based microservices. GitHub Actions handles CI/CD; Terraform manages infrastructure across AWS and Oracle Cloud. Includes service mesh with Istio for traffic management and observability.",
+      "Two services whose release requirements genuinely conflict, released differently on purpose: a stateless API in weighted steps behind a gate that reads live traffic, and a settlement job by replacement that must never run twice at once.",
     stack: [
-      "AWS",
+      "AWS EKS",
       "Kubernetes",
       "Terraform",
+      "Argo CD",
+      "Argo Rollouts",
+      "Helm",
+      "Prometheus",
+      "Grafana",
       "GitHub Actions",
-      "Docker",
-      "Istio",
     ],
-    sourceCode: "https://github.com/Mubbyrex/monolith-to-microservices-project",
+    sourceCode: "https://github.com/mubbyrex/gitops-delivery-platform",
   },
   {
-    name: "CI/CD and Kubernetes pipeline architecture",
+    name: "SNS alert router",
     description:
-      "End-to-end CI/CD pipeline for containerised applications — Jenkins, Docker, and Kubernetes wired together to support automated test, build, and deployment stages with rollback capability.",
-    stack: ["Jenkins", "Kubernetes", "Docker", "Git", "Ansible"],
-    sourceCode: "https://github.com/Mubbyrex/Jenkins-Project",
+      "A Terraform module that routes AWS alerts to Slack, email and Teams with severity tiers and noise filtering, built on a receiver architecture that does not depend on alert type. Published to the Terraform Registry.",
+    stack: ["Terraform", "AWS", "SNS", "Slack"],
+    sourceCode: "https://github.com/mubbyrex/terraform-aws-sns-alert-router",
+    previewLabel: "Terraform Registry",
+    livePreview:
+      "https://registry.terraform.io/modules/mubbyrex/sns-alert-router/aws/latest",
   },
   {
-    name: "Serverless automation platform",
+    name: "Multi-distribution Java installer role",
     description:
-      "Serverless task orchestration on AWS: Lambda, API Gateway, DynamoDB, and Cognito for auth. Built to be cost-efficient and operationally lean with no servers to manage.",
-    stack: [
-      "AWS Lambda",
-      "API Gateway",
-      "DynamoDB",
-      "Cognito",
-      "Serverless",
-      "Node.js",
-    ],
-    sourceCode: "https://github.com/Mubbyrex/Serverless_TODO",
-  },
-  {
-    name: "Global content delivery platform",
-    description:
-      "Highly available static site architecture on AWS — S3 + CloudFront with automated deployment pipelines. Straightforward but a clean example of IaC-driven AWS delivery.",
-    stack: ["AWS S3", "CloudFront", "AWS CLI", "Terraform"],
-    sourceCode: "https://github.com/Mubbyrex/Deploy-Static-Website-on-AWS",
+      "A reusable Ansible role that installs and configures Java across multiple Linux distributions, published to Ansible Galaxy. Built around role structure, idempotency and testing rather than a single working playbook.",
+    stack: ["Ansible", "Ansible Galaxy", "Linux"],
+    sourceCode: "https://github.com/mubbyrex/ansible-role-java_installer",
+    previewLabel: "Ansible Galaxy",
+    livePreview:
+      "https://galaxy.ansible.com/ui/standalone/roles/mubbyrex/java_installer/install/",
   },
 ];
 
 const skills = [
   // Cloud
   "AWS",
-  "AZURE",
   "OCI",
+  "GCP",
   // Containers & orchestration
   "Kubernetes",
   "Docker",
   "Helm",
-  "Istio",
   // IaC & config management
   "Terraform",
   "Ansible",
   "CloudFormation",
-  // CI/CD
+  // CI/CD & delivery
   "GitHub Actions",
   "Jenkins",
+  "Argo CD",
+  "GitOps",
   // Observability
   "Prometheus",
   "Grafana",
@@ -131,58 +126,78 @@ const certifications = [
     year: "2024",
     link: "https://cp.certmetrics.com/amazon/en/public/verify/credential/672660aea75e4de3b81c1ed0b4ba24d0",
   },
-  {
-    title: "OCI Certified DevOps Professional",
-    provider: "Oracle Cloud",
-    year: "2023",
-    link: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=5C444A1B762BFF98856A3125DE4268059C980D372607D86340FB4DCA867FE769",
-  },
 ];
 
+// One line of scope per role, then the stack. The CV carries the detail;
+// this section is here to be scanned.
 const workExperience = [
   {
-    jobTitle: "Senior DevOps Engineer",
+    jobTitle: "Independent DevOps Consultant",
+    company: "Self-employed",
+    duration: "Feb 2026 – Present",
+    description:
+      "Cloud infrastructure and delivery pipelines for client teams, alongside open-source modules and technical writing.",
+    stack: ["AWS", "Kubernetes", "Terraform", "Argo CD", "Ansible"],
+  },
+  {
+    jobTitle: "DevOps Engineer",
     company: "Seaico Technologies Limited",
-    duration: "June 2023 – Present",
-    description: [
-      "Own the cloud infrastructure for a regulated financial services platform — multi-cloud (AWS, OCI, GCP), fully automated with Terraform and Ansible, with end-to-end observability across Kubernetes workloads.",
-      "Key outcomes: 50% reduction in deployment time, 30% improvement in MTTR, 40% drop in operational overhead.",
+    duration: "Jun 2023 – Nov 2026",
+    description:
+      "Owned multi-cloud infrastructure for a regulated financial services platform, from provisioning through to observability.",
+    stack: [
+      "AWS",
+      "OCI",
+      "GCP",
+      "Kubernetes",
+      "Terraform",
+      "Ansible",
+      "Prometheus",
     ],
   },
   {
     jobTitle: "Cloud DevOps Engineer",
     company: "Zepto Leaps",
-    duration: "November 2022 – April 2023",
-    description: [
-      "Designed and automated cost-efficient AWS infrastructure for a startup — Spot Instances, Auto Scaling, Systems Manager, and RDS backup automation.",
-    ],
+    duration: "Nov 2022 – Apr 2023",
+    description:
+      "Built cost-efficient AWS infrastructure for an early-stage startup.",
+    stack: ["AWS", "Spot Instances", "Auto Scaling", "RDS", "Systems Manager"],
   },
   {
     jobTitle: "Cloud Engineer",
     company: "Cloud Heroes Africa",
-    duration: "July 2022 – May 2023",
-    description: [
-      "Led cloud migration and containerisation projects for client workloads onto Linode Cloud, and provided ongoing infrastructure advisory across a range of environments.",
-    ],
+    duration: "Jul 2022 – May 2023",
+    description:
+      "Cloud migration and containerisation for client workloads, with ongoing infrastructure advisory.",
+    stack: ["Linode", "Docker", "Linux"],
   },
 ];
 
 const openSource = [
   {
+    title: "Terraform Registry – published alerting module",
+    description:
+      "A Terraform module for routing AWS alerts to Slack, email and Teams, with severity tiers and noise filtering. Published to the Terraform Registry for community use.",
+    link: "https://registry.terraform.io/modules/mubbyrex/sns-alert-router/aws/latest",
+  },
+  {
     title: "Ansible Galaxy – published automation role",
     description:
-      "Published a reusable Ansible role to Ansible Galaxy for provisioning and configuring cloud infrastructure. Available for community use.",
+      "A reusable Ansible role for installing Java across multiple Linux distributions, published to Ansible Galaxy for community use.",
     link: "https://galaxy.ansible.com/ui/standalone/roles/mubbyrex/java_installer/install/",
   },
-  //   {
-  //     title: "Reusable GitHub Actions workflows",
-  //     description:
-  //       "Open workflow templates for CI/CD pipelines and Kubernetes deployments — designed to be composable and drop into any project.",
-  //     link: "https://github.com/Mubbyrex",
-  //   },
 ];
 
 const articles = [
+  {
+    title: "A Terraform Module for AWS Alerts That People Actually Read",
+    // Inferred from the Terraform Registry publication date (16 Aug 2026).
+    // Correct this if the article went out in a different month.
+    date: "August 2026",
+    summary:
+      "Why most infrastructure alerts get ignored, and how severity tiers, noise filtering and a receiver architecture that ignores alert type fix it.",
+    link: "https://medium.com/@mubbyrex/a-terraform-module-for-aws-alerts-that-people-actually-read-2d980cd1e644",
+  },
   {
     title:
       "Building Production-Ready Ansible Roles: Lessons from Creating a Multi-Distribution Java Installer",
@@ -191,13 +206,6 @@ const articles = [
       "A deep dive into the design and development of a reusable Ansible role for installing Java across multiple Linux distributions. Covers best practices for role structure, idempotency, testing, and publishing to Ansible Galaxy.",
     link: "https://medium.com/@mubbyrex/building-production-ready-ansible-roles-lessons-from-creating-a-multi-distribution-java-installer-8d5a13660d45",
   },
-  // {
-  //   title: "Scaling Kubernetes for high-availability workloads",
-  //   date: "Coming soon",
-  //   summary:
-  //     "Cluster design, autoscaling strategies, and release safety patterns for teams running Kubernetes in production.",
-  //   link: "",
-  // },
 ];
 
 export {

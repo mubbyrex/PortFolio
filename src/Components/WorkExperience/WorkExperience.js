@@ -9,9 +9,14 @@ const WorkExperience = () => {
       <div className="work-experience__list">
         {workExperience.map((job, index) => (
           <div key={index} className="work-experience__item">
-            <h3>{job.jobTitle}</h3>
-            <h4>{job.company}</h4>
-            <p>{job.duration}</p>
+            <div className="work-experience__head">
+              <div>
+                <h3>{job.jobTitle}</h3>
+                <h4>{job.company}</h4>
+              </div>
+              <p className="work-experience__duration">{job.duration}</p>
+            </div>
+
             {Array.isArray(job.description) ? (
               <ul>
                 {job.description.map((desc, i) => (
@@ -19,7 +24,17 @@ const WorkExperience = () => {
                 ))}
               </ul>
             ) : (
-              <p>{job.description}</p>
+              <p className="work-experience__summary">{job.description}</p>
+            )}
+
+            {job.stack && (
+              <ul className="stack-row">
+                {job.stack.map((item) => (
+                  <li className="stack-chip" key={item}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         ))}

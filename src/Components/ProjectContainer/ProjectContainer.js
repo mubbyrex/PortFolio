@@ -9,9 +9,9 @@ const ProjectContainer = ({ project }) => {
       <h3>{project.name}</h3>
       <p className="project__description">{project.description}</p>
       {project.stack && (
-        <ul className="project__stack">
+        <ul className="stack-row">
           {project.stack.map((item) => (
-            <li className="project__stack-item" key={uniqid()}>
+            <li className="stack-chip" key={uniqid()}>
               {item}
             </li>
           ))}
@@ -36,7 +36,7 @@ const ProjectContainer = ({ project }) => {
           >
             <div className="project_icon">
               <AiOutlineFolderView size="2em" />
-              <p>Live Site</p>
+              <p>{project.previewLabel || "Live Site"}</p>
             </div>
           </a>
         )}

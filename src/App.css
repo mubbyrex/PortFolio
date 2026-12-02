@@ -178,3 +178,32 @@ main {
     margin-top: 3.5em;
   }
 }
+
+/* Shared technology chips: used by Work Experience and Projects so both
+   sections scan the same way. */
+.stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  list-style: none;
+  padding: 0;
+  margin: 1.1em 0 0;
+}
+
+.stack-chip {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: var(--clr-fg-alt);
+  background-color: var(--clr-bg);
+  border: 1px solid var(--clr-fg-alt);
+  border-radius: 999px;
+  padding: 0.32em 0.85em;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.project .stack-row {
+  justify-content: center;
+  margin: 1.2em 0;
+}

@@ -34,6 +34,16 @@
 
 .about__role {
   margin-top: 1.2em;
+  margin-bottom: 0.8em;
+}
+
+.about__text p {
+  margin: 0 0 1em;
+  line-height: 1.7;
+}
+
+.about__text p:last-of-type {
+  margin-bottom: 0;
 }
 
 .about__desc {
